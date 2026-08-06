@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Heaven Rock Guest House — Yadadri</title>
+<meta name="description" content="A boulder-country escape near Yadadri. Rooms, amenities, gallery and booking for The Heaven Rock Guest House, Kondamadugu, Bibinagar, Yadadri.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --stone-900:#211d19;
+    --stone-800:#332c26;
+    --sand-100:#f2e9d8;
+    --sand-050:#faf5ea;
+    --ochre-500:#bd7a35;
+    --ochre-600:#9c5f24;
+    --moss-600:#4a5d3a;
+    --rust-700:#7a3620;
+    --line: rgba(242,233,216,0.16);
+    --line-dark: rgba(33,29,25,0.12);
+    --shadow: 0 20px 50px rgba(20,15,10,0.35);
+    --ease: cubic-bezier(.19,1,.22,1);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Work Sans', sans-serif;
+    background:var(--sand-050);
+    color:var(--stone-900);
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{display:block; max-width:100%;}
+  a{color:inherit; text-decoration:none;}
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:.72rem;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--ochre-600);
+    display:flex; align-items:center; gap:.6em;
+  }
+  .eyebrow::before{
+    content:"";
+    width:22px; height:1px;
+    background:var(--ochre-600);
+    display:inline-block;
+  }
+  h1,h2,h3{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    line-height:1.05;
+    letter-spacing:-.01em;
+  }
+  .wrap{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 6vw;
+  }
+  ::selection{ background:var(--ochre-500); color:var(--sand-050); }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    padding:22px 6vw;
+    display:flex; justify-content:space-between; align-items:center;
+    mix-blend-mode:normal;
+    transition:background .4s var(--ease), padding .4s var(--ease), backdrop-filter .4s var(--ease);
+  }
+  header.scrolled{
+    background:rgba(33,29,25,0.88);
+    backdrop-filter:blur(10px);
+    padding:14px 6vw;
+    box-shadow:0 1px 0 var(--line);
+  }
+  .brand{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:1.05rem;
+    color:var(--sand-050);
+    letter-spacing:.01em;
+  }
+  .brand span{color:var(--ochre-500);}
+  nav{display:flex; align-items:center; gap:2.4rem;}
+  nav .links{display:flex; gap:2rem;}
+  nav a.navlink{
+    font-family:'JetBrains Mono', monospace;
+    font-size:.72rem;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--sand-100);
+    opacity:.8;
+    transition:opacity .25s;
+    position:relative;
+  }
+  nav a.navlink:hover{opacity:1;}
+  .book-btn{
+    font-family:'JetBrains Mono', monospace;
+    font-size:.72rem;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    background:var(--ochre-500);
+    color:var(--stone-900);
+    padding:.7em 1.3em;
+    border-radius:2px;
+    transition:background .25s, transform .25s;
+    white-space:nowrap;
+  }
+  .book-btn:hover{background:var(--sand-050); transform:translateY(-1px);}
+  .menu-toggle{display:none; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer; z-index:110;}
+  .menu-toggle span{width:24px; height:2px; background:var(--sand-050);}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    min-height:100svh;
+    display:flex;
+    align-items:flex-end;
+    background:var(--stone-900);
+    overflow:hidden;
+  }
+  .hero-bg{
+    position:absolute; inset:0;
+    background-image:url('https://lh3.googleusercontent.com/sitesv/AG8ngQWtuE5no2V2dZibqc4X6tjc96Ia4Wl2EC97vW3Tay15mzcMUdIXPr0cAk4QXnIfV92xZZMFXvgjVrsdtAg2Vt86eTnTdfajzahmf57OoPfehNhFz7489I1rcrLtzNIvcVVepWApUIvNFs6-3zgt-HX9Kfy3Xy8_5sHJBBLz2hz53vBHNGU_EniQ0Oetvto=w1600');
+    background-size:cover;
+    background-position:center 62%;
+    transform:scale(1.08);
+    animation:heroin 12s var(--ease) forwards;
+  }
+  @keyframes heroin{ to{ transform:scale(1); } }
+  .hero-bg::after{
+    content:"";
+    position:absolute; inset:0;
+    background:linear-gradient(180deg, rgba(33,29,25,.35) 0%, rgba(33,29,25,.15) 35%, rgba(33,29,25,.92) 100%);
+  }
+  .hero-content{
+    position:relative; z-index:2;
+    width:100%;
+    padding:0 6vw 9vh;
+    color:var(--sand-050);
+  }
+  .hero-content .eyebrow{ color:var(--ochre-500); margin-bottom:1.4rem; }
+  .hero-content .eyebrow::before{ background:var(--ochre-500); }
+  .hero h1{
+    font-size:clamp(2.6rem, 7vw, 5.6rem);
+    max-width:14ch;
+    font-weight:500;
+  }
+  .hero h1 em{ font-style:italic; color:var(--ochre-500); font-weight:400;}
+  .hero-sub{
+    margin-top:1.6rem;
+    max-width:42ch;
+    font-size:1.05rem;
+    font-weight:300;
+    color:var(--sand-100);
+    line-height:1.6;
+  }
+  .hero-cta{
+    margin-top:2.6rem;
+    display:flex; gap:1rem; flex-wrap:wrap;
+  }
+  .btn{
+    font-family:'JetBrains Mono', monospace;
+    font-size:.75rem;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    padding:1em 1.7em;
+    border-radius:2px;
+    transition:all .25s var(--ease);
+    display:inline-flex; align-items:center; gap:.6em;
+    border:1px solid transparent;
+  }
+  .btn-solid{ background:var(--ochre-500); color:var(--stone-900); }
+  .btn-solid:hover{ background:var(--sand-050); }
+  .btn-outline{ border-color:rgba(242,233,216,.4); color:var(--sand-050); }
+  .btn-outline:hover{ border-color:var(--sand-050); background:rgba(242,233,216,.08); }
+
+  .scroll-cue{
+    position:absolute; right:6vw; bottom:9vh; z-index:2;
+    writing-mode:vertical-rl;
+    font-family:'JetBrains Mono', monospace;
+    font-size:.68rem;
+    letter-spacing:.15em;
+    color:var(--sand-100);
+    display:flex; align-items:center; gap:.8em;
+  }
+  .scroll-cue::after{ content:""; width:1px; height:50px; background:var(--sand-100); opacity:.5; animation:cue 2s ease-in-out infinite; }
+  @keyframes cue{ 0%,100%{opacity:.15;} 50%{opacity:.6;} }
+
+  /* ---------- RIDGE DIVIDER (signature element) ---------- */
+  .ridge{
+    display:block;
+    width:100%;
+    height:auto;
+    position:relative;
+    margin-top:-2px;
+  }
+  .ridge-dark{ background:var(--stone-900); }
+  .ridge-light{ background:var(--sand-050); }
+
+  /* ---------- SECTION SCAFFOLD ---------- */
+  section{ position:relative; }
+  .section-pad{ padding:7.5rem 0; }
+  .section-head{
+    display:flex; justify-content:space-between; align-items:flex-end;
+    gap:2rem; flex-wrap:wrap;
+    margin-bottom:3.5rem;
+  }
+  .section-head h2{ font-size:clamp(2rem,4vw,3.1rem); font-weight:500; }
+  .section-head p{ max-width:38ch; font-weight:300; color:#5b5147; line-height:1.6; }
+
+  /* ---------- ABOUT ---------- */
+  .about{ background:var(--sand-050); }
+  .about-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:4.5rem;
+    align-items:center;
+  }
+  .about-copy p{
+    font-weight:300;
+    line-height:1.85;
+    color:#453d34;
+    margin-bottom:1.4rem;
+    font-size:1.02rem;
+  }
+  .about-stats{
+    display:flex;
+    gap:2.4rem;
+    margin-top:2.4rem;
+    padding-top:2rem;
+    border-top:1px solid var(--line-dark);
+  }
+  .stat b{
+    font-family:'Fraunces', serif;
+    font-size:2.1rem;
+    font-weight:500;
+    color:var(--ochre-600);
+    display:block;
+  }
+  .stat span{
+    font-family:'JetBrains Mono', monospace;
+    font-size:.68rem;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:#7a6f61;
+  }
+  .about-photo{
+    position:relative;
+    aspect-ratio:4/5;
+    overflow:hidden;
+    border-radius:3px;
+    box-shadow:var(--shadow);
+  }
+  .about-photo img{ width:100%; height:100%; object-fit:cover; transition:transform .8s var(--ease); }
+  .about-photo:hover img{ transform:scale(1.05); }
+  .about-photo::before{
+    content:"KONDAMADUGU · YADADRI";
+    position:absolute; bottom:1.2rem; left:1.2rem; z-index:2;
+    font-family:'JetBrains Mono', monospace;
+    font-size:.62rem; letter-spacing:.1em;
+    color:var(--sand-050);
+    background:rgba(33,29,25,.55);
+    padding:.5em .8em;
+    backdrop-filter:blur(4px);
+  }
+
+  /* ---------- AMENITIES ---------- */
+  .amenities{ background:var(--stone-900); color:var(--sand-050); }
+  .amenities .section-head p{ color:var(--sand-100); opacity:.75; }
+  .amenities .eyebrow{ color:var(--ochre-500); }
+  .amen-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .amen-card{
+    background:var(--stone-900);
+    padding:2.6rem 2.2rem;
+    transition:background .3s;
+  }
+  .amen-card:hover{ background:var(--stone-800); }
+  .amen-num{
+    font-family:'JetBrains Mono', monospace;
+    font-size:.68rem;
+    color:var(--ochre-500);
+    letter-spacing:.1em;
+  }
+  .amen-card h3{
+    font-size:1.25rem;
+    font-weight:500;
+    margin:1rem 0 .7rem;
+  }
+  .amen-card p{
+    font-weight:300;
+    font-size:.92rem;
+    color:var(--sand-100);
+    opacity:.75;
+    line-height:1.6;
+  }
+
+  /* ---------- GALLERY ---------- */
+  .gallery{ background:var(--sand-050); }
+  .gal-grid{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    grid-auto-rows:180px;
+    gap:10px;
+  }
+  .gal-item{
+    overflow:hidden; position:relative; border-radius:2px; cursor:pointer;
+    background:var(--stone-800);
+  }
+  .gal-item img{
+    width:100%; height:100%; object-fit:cover;
+    transition:transform .6s var(--ease), filter .4s;
+  }
+  .gal-item:hover img{ transform:scale(1.08); }
+  .gal-item::after{
+    content:"";
+    position:absolute; inset:0;
+    background:linear-gradient(180deg, transparent 60%, rgba(33,29,25,.55) 100%);
+    opacity:0; transition:opacity .3s;
+  }
+  .gal-item:hover::after{ opacity:1; }
+  .gal-big{ grid-column:span 2; grid-row:span 2; }
+
+  .gal-more{
+    margin-top:2.2rem;
+    text-align:center;
+  }
+
+  /* Lightbox */
+  .lightbox{
+    position:fixed; inset:0; z-index:200;
+    background:rgba(20,16,12,.95);
+    display:none; align-items:center; justify-content:center;
+    padding:5vh 5vw;
+  }
+  .lightbox.open{ display:flex; }
+  .lightbox img{ max-width:100%; max-height:88vh; border-radius:2px; box-shadow:0 30px 80px rgba(0,0,0,.6); }
+  .lightbox-close{
+    position:absolute; top:28px; right:6vw;
+    color:var(--sand-050); font-family:'JetBrains Mono', monospace;
+    font-size:.75rem; letter-spacing:.1em; cursor:pointer;
+    display:flex; align-items:center; gap:.5em;
+  }
+  .lightbox-nav{
+    position:absolute; top:50%; transform:translateY(-50%);
+    color:var(--sand-050); font-size:1.6rem; cursor:pointer;
+    width:50px; height:50px; display:flex; align-items:center; justify-content:center;
+    opacity:.7; transition:opacity .2s;
+    font-family:'Fraunces',serif;
+  }
+  .lightbox-nav:hover{ opacity:1; }
+  .lightbox-prev{ left:2vw; } .lightbox-next{ right:2vw; }
+
+  /* ---------- ROOMS ---------- */
+  .rooms{ background:var(--sand-100); }
+  .room-list{ display:flex; flex-direction:column; }
+  .room-row{
+    display:grid;
+    grid-template-columns:1fr 1.4fr 1fr;
+    gap:2.5rem;
+    align-items:center;
+    padding:2.4rem 0;
+    border-bottom:1px solid var(--line-dark);
+  }
+  .room-row:first-child{ border-top:1px solid var(--line-dark); }
+  .room-name{
+    font-family:'Fraunces', serif;
+    font-size:1.7rem;
+    font-weight:500;
+  }
+  .room-desc{ font-weight:300; color:#5b5147; line-height:1.6; font-size:.95rem; }
+  .room-tags{ display:flex; gap:.6rem; flex-wrap:wrap; justify-content:flex-end; }
+  .tag{
+    font-family:'JetBrains Mono', monospace;
+    font-size:.66rem; letter-spacing:.06em; text-transform:uppercase;
+    border:1px solid var(--ochre-600); color:var(--ochre-600);
+    padding:.4em .7em; border-radius:20px;
+  }
+
+  /* ---------- LOCATION / CONTACT ---------- */
+  .location{ background:var(--stone-900); color:var(--sand-050); }
+  .loc-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:3.5rem;
+  }
+  .loc-info .eyebrow{ color:var(--ochre-500); }
+  .loc-info h2{ font-size:clamp(2rem,4vw,2.8rem); margin:1.2rem 0 1.6rem; font-weight:500;}
+  .loc-info p{ font-weight:300; color:var(--sand-100); opacity:.8; line-height:1.7; margin-bottom:1.8rem; max-width:40ch;}
+  .contact-list{ display:flex; flex-direction:column; gap:1.1rem; margin-bottom:2.2rem; }
+  .contact-list a, .contact-list div{
+    display:flex; align-items:center; gap:1rem;
+    font-family:'JetBrains Mono', monospace;
+    font-size:.85rem;
+    color:var(--sand-050);
+  }
+  .contact-list b{ color:var(--ochre-500); font-weight:500; letter-spacing:.05em; text-transform:uppercase; font-size:.68rem; width:90px; flex-shrink:0;}
+  .map-frame{
+    border-radius:3px; overflow:hidden; border:1px solid var(--line);
+    aspect-ratio:1/1;
+  }
+  .map-frame iframe{ width:100%; height:100%; border:0; filter:grayscale(.3) contrast(1.05); }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    background:var(--stone-900);
+    border-top:1px solid var(--line);
+    padding:2.4rem 0 2.6rem;
+  }
+  .foot-row{
+    display:flex; justify-content:space-between; align-items:center;
+    flex-wrap:wrap; gap:1rem;
+    font-family:'JetBrains Mono', monospace;
+    font-size:.7rem; letter-spacing:.05em;
+    color:var(--sand-100); opacity:.6;
+  }
+  .foot-links{ display:flex; gap:1.6rem; }
+
+  /* ---------- WHATSAPP FLOAT ---------- */
+  .wa-float{
+    position:fixed; bottom:26px; right:26px; z-index:90;
+    background:var(--moss-600);
+    color:var(--sand-050);
+    width:56px; height:56px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 10px 30px rgba(0,0,0,.35);
+    transition:transform .25s;
+  }
+  .wa-float:hover{ transform:scale(1.08); }
+
+  /* ---------- REVEAL ---------- */
+  .reveal{ opacity:0; transform:translateY(28px); transition:opacity .8s var(--ease), transform .8s var(--ease); }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:900px){
+    nav .links{ display:none; }
+    .menu-toggle{ display:flex; }
+    .about-grid{ grid-template-columns:1fr; gap:2.5rem; }
+    .about-photo{ order:-1; aspect-ratio:16/10; }
+    .amen-grid{ grid-template-columns:1fr 1fr; }
+    .gal-grid{ grid-template-columns:repeat(2, 1fr); grid-auto-rows:140px; }
+    .gal-big{ grid-column:span 2; grid-row:span 1; }
+    .room-row{ grid-template-columns:1fr; gap:.8rem; }
+    .room-tags{ justify-content:flex-start; }
+    .loc-grid{ grid-template-columns:1fr; }
+    .section-pad{ padding:5rem 0; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{ animation:none !important; transition:none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <div class="brand">Heaven Rock <span>·</span> Guest House</div>
+  <nav>
+    <div class="links">
+      <a class="navlink" href="#about">About</a>
+      <a class="navlink" href="#amenities">Amenities</a>
+      <a class="navlink" href="#gallery">Gallery</a>
+      <a class="navlink" href="#rooms">Rooms</a>
+      <a class="navlink" href="#location">Location</a>
+    </div>
+    <a class="book-btn" href="https://wa.me/qr/LCYAQVC5MJ7CI1" target="_blank" rel="noopener">Book Now</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="eyebrow">Kondamadugu · Bibinagar · Yadadri</div>
+    <h1>Where the boulders <em>meet</em> the sky.</h1>
+    <p class="hero-sub">A quiet stretch of Yadadri's granite country, an hour from Hyderabad — for weekends that move at rock speed: slow.</p>
+    <div class="hero-cta">
+      <a class="btn btn-solid" href="https://wa.me/qr/LCYAQVC5MJ7CI1" target="_blank" rel="noopener">Reserve a stay</a>
+      <a class="btn btn-outline" href="tel:+919666332255">Call 96663 32255</a>
+    </div>
+  </div>
+  <div class="scroll-cue">SCROLL</div>
+</section>
+
+<svg class="ridge ridge-dark" viewBox="0 0 1440 90" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+  <path fill="#faf5ea" d="M0,90 L0,55 L60,40 L120,58 L200,20 L260,50 L340,10 L420,48 L470,30 L560,60 L640,25 L720,55 L800,15 L880,45 L960,60 L1040,30 L1120,50 L1200,18 L1300,48 L1380,35 L1440,55 L1440,90 Z"/>
+</svg>
+
+<!-- ABOUT -->
+<section class="about section-pad" id="about">
+  <div class="wrap about-grid">
+    <div class="about-copy reveal">
+      <div class="eyebrow">The Property</div>
+      <h2 style="font-size:clamp(2rem,4vw,2.9rem); margin:1.1rem 0 1.6rem;">A guest house built into the landscape, not against it.</h2>
+      <p>The Heaven Rock Guest House sits among the weathered granite outcrops of Yadadri, a landscape shaped over millennia into smooth boulders and open sky. We built with that terrain in mind rather than over it — open verandas, shaded courtyards, and rooms that look straight out onto rock and horizon.</p>
+      <p>It's a short, easy drive from Hyderabad and from the Yadagirigutta temple, making it equally suited to a single overnight reset or a longer weekend with family and friends.</p>
+      <div class="about-stats">
+        <div class="stat"><b>45min</b><span>from Hyderabad</span></div>
+        <div class="stat"><b>4.7 acre</b><span>rocky terrain</span></div>
+        <div class="stat"><b>24/7</b><span>caretaker on site</span></div>
+      </div>
+    </div>
+    <div class="about-photo reveal">
+      <img src="https://lh3.googleusercontent.com/sitesv/AG8ngQX7UsogGCiV7ptX3BnIL8DPGoXRJmnSS9NUd7-LW8o76vdrPrVItyl9pRtmgmGTZ56k8_VM3e6MI67ZxKFkwrGajC35ZDFAn2ZgCtBCI_V8xrqRTGBQiNPdzM5b8W4Rh2OvYpK7n0cBY9RhOIdDGExmVU7pybHq6qLy4lpkCauaH--peezFaHXE94fuFr2Vv7-_wEhfim0T8PCjt75Tb90IN1mA7yx6NHTUXAb6=w900" alt="Heaven Rock Guest House exterior among granite boulders" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<svg class="ridge ridge-light" viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+  <path fill="#211d19" d="M0,0 L0,40 L80,60 L160,35 L240,65 L320,30 L400,58 L500,20 L580,50 L660,15 L760,45 L860,25 L960,55 L1060,20 L1160,50 L1260,30 L1360,55 L1440,40 L1440,0 Z"/>
+</svg>
+
+<!-- AMENITIES -->
+<section class="amenities section-pad" id="amenities">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">On the property</div>
+        <h2 style="margin-top:1rem;">Amenities</h2>
+      </div>
+      <p>Everything you need for a proper break, nothing you don't.</p>
+    </div>
+    <div class="amen-grid reveal">
+      <div class="amen-card"><div class="amen-num">01</div><h3>Rock-view rooms</h3><p>Air-conditioned rooms opening directly onto the boulder landscape, with private sit-outs.</p></div>
+      <div class="amen-card"><div class="amen-num">02</div><h3>Swimming pool</h3><p>An open-air pool set against the hillside, open through the day for guests.</p></div>
+      <div class="amen-card"><div class="amen-num">03</div><h3>Home-style dining</h3><p>Meals cooked to order — Andhra and Telangana thalis, breakfast, and bonfire dinners on request.</p></div>
+      <div class="amen-card"><div class="amen-num">04</div><h3>Bonfire &amp; lawns</h3><p>Open lawns and a fire pit for evenings under a properly dark, rural sky.</p></div>
+      <div class="amen-card"><div class="amen-num">05</div><h3>Free parking</h3><p>Secure, on-site parking for cars and two-wheelers, gated overnight.</p></div>
+      <div class="amen-card"><div class="amen-num">06</div><h3>Group-friendly</h3><p>Multiple room blocks and open grounds suited to family groups and small offsites.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery section-pad" id="gallery">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">In pictures</div>
+        <h2 style="margin-top:1rem;">Gallery</h2>
+      </div>
+      <p>A look around the property — rooms, grounds, and the rock itself.</p>
+    </div>
+    <div class="gal-grid reveal" id="galGrid">
+      <div class="gal-item gal-big"><img data-full="https://lh3.googleusercontent.com/sitesv/AG8ngQWmA4Jkazaj3w_gdg40YudysImvwPGTk97PeVI7-oqott90XVwWxFblQCnn1jK51fBD4Isw_04qil-RhJLYgy8I6CcE2bM7nO8T7e6HRjKsrYkZ49mvx1eUkzUCeCLw7an_yN0qC-JFKkdMIfO8xIBcG5LN0y35G1-XHAmvhYDt-c0IKE19nFe9RCu0spl0dQ5oSvQd715o9DQE4QACqMlFxJHAuhyKQiF6U4hW=w1280" src="https://lh3.googleusercontent.com/sitesv/AG8ngQWmA4Jkazaj3w_gdg40YudysImvwPGTk97PeVI7-oqott90XVwWxFblQCnn1jK51fBD4Isw_04qil-RhJLYgy8I6CcE2bM7nO8T7e6HRjKsrYkZ49mvx1eUkzUCeCLw7an_yN0qC-JFKkdMIfO8xIBcG5LN0y35G1-XHAmvhYDt-c0IKE19nFe9RCu0spl0dQ5oSvQd715o9DQE4QACqMlFxJHAuhyKQiF6U4hW=w800" loading="lazy" alt="Resort grounds"></div>
+      <div class="gal-item"><img data-full="https://lh3.googleusercontent.com/sitesv/AG8ngQVS7j4gBExxqCjtU4CVYhu3-xRmesPxhLvKO1wMCT4Sb-e8upyQrGVdqaYBtq-NaQq8tVnaHo1VtCqBRuvpt1ou9DzqhhV89UrdqFv7faUOfqM7IJ9iKGpXOY0vqLKRJvXsDs-5MLtH516TmKxFP81YizVN9BO1Ygf6g7KLSQ8DSi8W6yuvHjDpAu_vAkuKehfMLu9_acXDyLrpwwvPqB1B9Yfc78LtuvfpSdsdAvk=w1280" src="https://lh3.googleusercontent.com/sitesv/AG8ngQVS7j4gBExxqCjtU4CVYhu3-xRmesPxhLvKO1wMCT4Sb-e8upyQrGVdqaYBtq-NaQq8tVnaHo1VtCqBRuvpt1ou9DzqhhV89UrdqFv7faUOfqM7IJ9iKGpXOY0vqLKRJvXsDs-5MLtH516TmKxFP81YizVN9BO1Ygf6g7KLSQ8DSi8W6yuvHjDpAu_vAkuKehfMLu9_acXDyLrpwwvPqB1B9Yfc78LtuvfpSdsdAvk=w500" loading="lazy" alt="Resort view"></div>
+      <div class="gal-item"><img data-full="https://lh3.googleusercontent.com/sitesv/AG8ngQXNN9VILYhIoBb3c5_RysL1QrgQaBc81Yo5vNJIiKkt7b6vFR29Yp_cwARTYwELgxJMxWmPqefgAAZJfSAfIiWvuOK_f3d3YKWEI26b3k0z395yf1DEk1u3dVlYGKJX8XgOGQYFB8-lmiN2Ix9-9bnpHaCwWn237iHjJ2ZLmuQ9kcMIemi9WKbdaGWtFn6JN3CWt3Dnb9xfA0QJQrhOY9U8nsWD1x0HTtBDdTU-=w1280" src="https://lh3.googleusercontent.com/sitesv/AG8ngQXNN9VILYhIoBb3c5_RysL1QrgQaBc81Yo5vNJIiKkt7b6vFR29Yp_cwARTYwELgxJMxWmPqefgAAZJfSAfIiWvuOK_f3d3YKWEI26b3k0z395yf1DEk1u3dVlYGKJX8XgOGQYFB8-lmiN2Ix9-9bnpHaCwWn237iHjJ2ZLmuQ9kcMIemi9WKbdaGWtFn6JN3CWt3Dnb9xfA0QJQrhOY9U8nsWD1x0HTtBDdTU-=w500" loading="lazy" alt="Resort view"></div>
+      <div class="gal-item"><img data-full="https://lh3.googleusercontent.com/sitesv/AG8ngQUtw7_Xh0-6GUiVgVm7dO4HIY0-gkD-zztEz9GrHTai9-DPkMSAXRhpesWR3lNsNL7ueR1a0fME1QYuYY_JYg0AYI33EoiVSy5zxjfoDvGcyCM6V_CRDuxlc-xd8v5yigUvCorqXhYcGrlKwuK2pjpIxyFmRSeF32ovxu2YajxsTzz8UAWpuehz587BG8CrB1Xj3ogOzfukAMHd5S3XSkfXUddppdJz1bhWRBIe=w1280" src="https://lh3.googleusercontent.com/sitesv/AG8ngQUtw7_Xh0-6GUiVgVm7dO4HIY0-gkD-zztEz9GrHTai9-DPkMSAXRhpesWR3lNsNL7ueR1a0fME1QYuYY_JYg0AYI33EoiVSy5zxjfoDvGcyCM6V_CRDuxlc-xd8v5yigUvCorqXhYcGrlKwuK2pjpIxyFmRSeF32ovxu2YajxsTzz8UAWpuehz587BG8CrB1Xj3ogOzfukAMHd5S3XSkfXUddppdJz1bhWRBIe=w500" loading="lazy" alt="Resort view"></div>
+      <div class="gal-item"><img data-full="https://lh3.googleusercontent.com/sitesv/AG8ngQWczt12W6f6hhkM8sWmZSDzTivYklKGvom0y39CtI_DIfN_rK0fXUSRbsAsaiwGpNg_NqXDNCOMJP25pdZIs139m_2CyjBOB0Z10qvF4-_B6bUZkA2E-in11XE6QF8aP2aaTRAODCMi4GBfo9o3oJyOumOxxnjr0k7WcStYy8LxXg9iBmicktdaMDjDEtI=w1280" src="https://lh3.googleusercontent.com/sitesv/AG8ngQWczt12W6f6hhkM8sWmZSDzTivYklKGvom0y39CtI_DIfN_rK0fXUSRbsAsaiwGpNg_NqXDNCOMJP25pdZIs139m_2CyjBOB0Z10qvF4-_B6bUZkA2E-in11XE6QF8aP2aaTRAODCMi4GBfo9o3oJyOumOxxnjr0k7WcStYy8LxXg9iBmicktdaMDjDEtI=w500" loading="lazy" alt="Resort view"></div>
+      <div class="gal-item"><img data-full="https://lh3.googleusercontent.com/sitesv/AG8ngQWwqLGK5jonnvNNImEQ2L8a0cDSHZ_mxjx6drWok6Ne-HCGhWLRXPjWm0ydRvsfQNFSxqRLu2TqMP6locPYHwP52LDXmdq8lE3tIDuCTPeSx4cG45twWu2AP_VZRpQFs3Ct2XUL5MKPyVcMeOp3kg7czoDkEAZQi-zlmsVeLqSRixBagvl1UNJ3gYsP8V5fI2VH3hCPFGedijtvUn0C2fDvLtYZFvYtCg-NdmWFT7c=w1280" src="https://lh3.googleusercontent.com/sitesv/AG8ngQWwqLGK5jonnvNNImEQ2L8a0cDSHZ_mxjx6drWok6Ne-HCGhWLRXPjWm0ydRvsfQNFSxqRLu2TqMP6locPYHwP52LDXmdq8lE3tIDuCTPeSx4cG45twWu2AP_VZRpQFs3Ct2XUL5MKPyVcMeOp3kg7czoDkEAZQi-zlmsVeLqSRixBagvl1UNJ3gYsP8V5fI2VH3hCPFGedijtvUn0C2fDvLtYZFvYtCg-NdmWFT7c=w500" loading="lazy" alt="Resort view"></div>
+      <div class="gal-item"><img data-full="https://lh3.googleusercontent.com/sitesv/AG8ngQU50Zhrz5iH46mSX3dBvnCiThA8wW2tNGevwUsp_jOUO15iweC6cY73DPQq8DUvmzlQCEXYFAXHL_o2Zbo4xIRyAGr6nPUZ_RizHowJzcMP8rf9MlOHesadROSH6oDbbyksQd7RrKULzp2odVDg77SkXvqEYBf1B0zg2O5ANLZVdM8GRePzB-tCeRkjWYG8jTW0xyeumX7M7r0Oi3F1uX9AloEli9zdQlAvbMxaklI=w1280" src="https://lh3.googleusercontent.com/sitesv/AG8ngQU50Zhrz5iH46mSX3dBvnCiThA8wW2tNGevwUsp_jOUO15iweC6cY73DPQq8DUvmzlQCEXYFAXHL_o2Zbo4xIRyAGr6nPUZ_RizHowJzcMP8rf9MlOHesadROSH6oDbbyksQd7RrKULzp2odVDg77SkXvqEYBf1B0zg2O5ANLZVdM8GRePzB-tCeRkjWYG8jTW0xyeumX7M7r0Oi3F1uX9AloEli9zdQlAvbMxaklI=w500" loading="lazy" alt="Resort view"></div>
+      <div class="gal-item"><img data-full="https://lh3.googleusercontent.com/sitesv/AG8ngQV-XslADWxGQyByfduGx-SilghgFFbtz5pf0hYEGVG4LJYmerl4cLab5bEb1VTtTXZQhgG2z-e1k324RD98FCwGezsO5wVbAJ0QK5v5UREjryaTWVdZ2uvlOiPRWud9o3Ktn-1kRY48T9WB8Ryr85yT8UvOHbISDmLJ6_eRWBIR5fwshinwG7LQ8srel-6JCIgS7qlM0rc5d17cYctoq2O0Vz4HXzQe38x0ojGmBds=w1280" src="https://lh3.googleusercontent.com/sitesv/AG8ngQV-XslADWxGQyByfduGx-SilghgFFbtz5pf0hYEGVG4LJYmerl4cLab5bEb1VTtTXZQhgG2z-e1k324RD98FCwGezsO5wVbAJ0QK5v5UREjryaTWVdZ2uvlOiPRWud9o3Ktn-1kRY48T9WB8Ryr85yT8UvOHbISDmLJ6_eRWBIR5fwshinwG7LQ8srel-6JCIgS7qlM0rc5d17cYctoq2O0Vz4HXzQe38x0ojGmBds=w500" loading="lazy" alt="Resort view"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ROOMS -->
+<section class="rooms section-pad" id="rooms">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">Stay options</div>
+        <h2 style="margin-top:1rem;">Rooms &amp; rates</h2>
+      </div>
+      <p>Call or WhatsApp for live availability and group rates.</p>
+    </div>
+    <div class="room-list reveal">
+      <div class="room-row">
+        <div class="room-name">Rock View Room</div>
+        <div class="room-desc">Air-conditioned double room with an outdoor sit-out facing the boulders. Best for couples and small families.</div>
+        <div class="room-tags"><span class="tag">AC</span><span class="tag">2 Guests</span><span class="tag">Sit-out</span></div>
+      </div>
+      <div class="room-row">
+        <div class="room-name">Family Suite</div>
+        <div class="room-desc">A larger room block for families or groups of friends, close to the lawns and bonfire area.</div>
+        <div class="room-tags"><span class="tag">AC</span><span class="tag">4–6 Guests</span><span class="tag">Lawn Access</span></div>
+      </div>
+      <div class="room-row">
+        <div class="room-name">Group Package</div>
+        <div class="room-desc">Multiple rooms combined with full-day access to the pool and grounds — meals included on request.</div>
+        <div class="room-tags"><span class="tag">Custom</span><span class="tag">10+ Guests</span><span class="tag">Meals</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION / CONTACT -->
+<section class="location section-pad" id="location">
+  <div class="wrap loc-grid">
+    <div class="loc-info reveal">
+      <div class="eyebrow">Find us</div>
+      <h2>Kondamadugu, Yadadri</h2>
+      <p>Set in Kondamadugu village, Bibinagar mandal, Yadadri-Bhuvanagiri district — an easy drive from Hyderabad and minutes from Yadagirigutta.</p>
+      <div class="contact-list">
+        <div><b>Address</b> Kondamadugu, Bibinagar Mdl, Yadadri – 508126</div>
+        <a href="tel:+919666332255"><b>Call</b> 96663 32255</a>
+        <a href="tel:+919949214746"><b>Call</b> 99492 14746</a>
+        <a href="https://wa.me/qr/LCYAQVC5MJ7CI1" target="_blank" rel="noopener"><b>WhatsApp</b> Chat to book</a>
+        <a href="https://www.instagram.com/heavenrock_r" target="_blank" rel="noopener"><b>Instagram</b> @heavenrock_r</a>
+        <a href="https://maps.app.goo.gl/ckchxRkhd4mFdyfj8" target="_blank" rel="noopener"><b>Directions</b> Open in Google Maps</a>
+      </div>
+      <a class="btn btn-solid" href="https://wa.me/qr/LCYAQVC5MJ7CI1" target="_blank" rel="noopener">Reserve a stay</a>
+    </div>
+    <div class="map-frame reveal">
+      <iframe src="https://maps-api-ssl.google.com/maps?hl=en-US&ll=17.479438,78.768899&output=embed&q=17.47949,78.768892&z=15" loading="lazy" allowfullscreen></iframe>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-row">
+    <div>© <span id="year"></span> The Heaven Rock Guest House</div>
+    <div class="foot-links">
+      <a href="https://www.instagram.com/heavenrock_r" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://wa.me/qr/LCYAQVC5MJ7CI1" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="https://maps.app.goo.gl/ckchxRkhd4mFdyfj8" target="_blank" rel="noopener">Maps</a>
+    </div>
+    <div>Kondamadugu, Yadadri-508126</div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/qr/LCYAQVC5MJ7CI1" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M17.6 6.32A8.86 8.86 0 0 0 3.06 16.6L2 21l4.5-1.03A8.86 8.86 0 0 0 21 11.86a8.8 8.8 0 0 0-3.4-5.54Zm-5.57 13.4a7.35 7.35 0 0 1-3.75-1.03l-.27-.16-2.79.64.6-2.72-.18-.28a7.36 7.36 0 1 1 6.4 3.55Zm4.04-5.52c-.22-.11-1.31-.65-1.51-.72-.2-.08-.35-.11-.5.11-.15.22-.57.72-.7.87-.13.15-.26.16-.48.05-.22-.11-.94-.35-1.79-1.11-.66-.59-1.11-1.32-1.24-1.54-.13-.22-.01-.34.1-.45.1-.1.22-.26.33-.39.11-.13.15-.22.22-.37.07-.15.04-.28-.02-.39-.06-.11-.5-1.21-.69-1.66-.18-.43-.36-.37-.5-.38h-.43c-.15 0-.39.06-.59.28-.2.22-.78.76-.78 1.86 0 1.1.8 2.16.91 2.31.11.15 1.57 2.4 3.81 3.36.53.23.95.37 1.27.47.53.17 1.02.15 1.4.09.43-.06 1.31-.53 1.49-1.05.18-.51.18-.95.13-1.05-.05-.1-.2-.16-.42-.27Z" fill="white"/></svg>
+</a>
+
+<div class="lightbox" id="lightbox">
+  <div class="lightbox-close" id="lbClose">CLOSE ✕</div>
+  <div class="lightbox-nav lightbox-prev" id="lbPrev">‹</div>
+  <img id="lbImg" src="" alt="Gallery photo enlarged">
+  <div class="lightbox-nav lightbox-next" id="lbNext">›</div>
+</div>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // header scroll state
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // reveal on scroll
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+
+  // lightbox
+  const galItems = Array.from(document.querySelectorAll('.gal-item img'));
+  const lightbox = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lbImg');
+  let idx = 0;
+  function openLB(i){
+    idx = i;
+    lbImg.src = galItems[idx].dataset.full;
+    lightbox.classList.add('open');
+  }
+  function closeLB(){ lightbox.classList.remove('open'); }
+  galItems.forEach((img, i) => img.parentElement.addEventListener('click', () => openLB(i)));
+  document.getElementById('lbClose').addEventListener('click', closeLB);
+  document.getElementById('lbPrev').addEventListener('click', () => openLB((idx - 1 + galItems.length) % galItems.length));
+  document.getElementById('lbNext').addEventListener('click', () => openLB((idx + 1) % galItems.length));
+  lightbox.addEventListener('click', (e) => { if(e.target === lightbox) closeLB(); });
+  document.addEventListener('keydown', (e) => {
+    if(!lightbox.classList.contains('open')) return;
+    if(e.key === 'Escape') closeLB();
+    if(e.key === 'ArrowRight') openLB((idx + 1) % galItems.length);
+    if(e.key === 'ArrowLeft') openLB((idx - 1 + galItems.length) % galItems.length);
+  });
+</script>
+</body>
+</html>
