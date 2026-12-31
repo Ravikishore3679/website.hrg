@@ -97,6 +97,23 @@
     white-space:nowrap;
   }
   nav a.navlink:hover{opacity:1;}
+  .directions-btn{
+    font-family:'JetBrains Mono', monospace;
+    font-size:.72rem;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--sand-050);
+    border:1px solid rgba(242,233,216,.45);
+    padding:.7em 1.1em;
+    border-radius:2px;
+    transition:background .25s, border-color .25s, transform .25s;
+    white-space:nowrap;
+  }
+  .directions-btn:hover{
+    background:rgba(242,233,216,.1);
+    border-color:var(--sand-050);
+    transform:translateY(-1px);
+  }
   .book-btn{
     font-family:'JetBrains Mono', monospace;
     font-size:.72rem;
@@ -386,6 +403,38 @@
     padding:.4em .7em; border-radius:20px;
   }
 
+  /* ---------- AVAILABILITY CALENDAR ---------- */
+  .availability{
+    background:var(--sand-050);
+  }
+  .calendar-card{
+    border:1px solid var(--line-dark);
+    border-radius:4px;
+    background:#fffdf8;
+    overflow:hidden;
+  }
+  .calendar-frame{
+    width:100%;
+    min-height:620px;
+  }
+  .calendar-frame iframe{
+    display:block;
+    width:100%;
+    height:620px;
+    border:0;
+  }
+  .calendar-footer{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:1rem;
+    padding:1.2rem 1.4rem;
+    border-bottom:1px solid var(--line-dark);
+    font-family:'JetBrains Mono', monospace;
+    font-size:.68rem;
+    color:#6a604f;
+  }
+
   /* ---------- LOCATION / CONTACT ---------- */
   .location{ background:var(--stone-900); color:var(--sand-050); }
   .loc-grid{
@@ -477,6 +526,7 @@
     header{ padding:14px 1.1rem; }
     header.scrolled{ padding:12px 1.1rem; }
     .brand{ font-size:.95rem; }
+    .directions-btn{ padding:.65em .75em; font-size:.66rem; }
     .book-btn{ padding:.65em .95em; font-size:.66rem; }
     .hero-content{ padding:7.5rem 1.1rem 5.5rem; }
     .hero h1{ max-width:100%; }
@@ -489,6 +539,9 @@
     .amen-grid{ grid-template-columns:1fr; }
     .gal-grid{ grid-template-columns:1fr; grid-auto-rows:220px; }
     .gal-big{ grid-column:span 1; grid-row:span 1; }
+    .calendar-frame{ min-height:500px; }
+    .calendar-frame iframe{ height:500px; }
+    .calendar-footer{ align-items:flex-start; flex-direction:column; }
     .contact-list a, .contact-list div{ flex-direction:column; align-items:flex-start; gap:.35rem; }
     .contact-list b{ width:auto; }
     .foot-row{ flex-direction:column; align-items:flex-start; }
@@ -509,11 +562,13 @@
       <a class="navlink" href="#amenities">Amenities</a>
       <a class="navlink" href="#gallery">Gallery</a>
       <a class="navlink" href="#rooms">Rooms</a>
+      <a class="navlink" href="#availability">Availability</a>
       <a class="navlink" href="#location">Location</a>
     </div>
     <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
+    <a class="directions-btn" href="https://maps.app.goo.gl/ckchxRkhd4mFdyfj8" target="_blank" rel="noopener">Directions</a>
     <a class="book-btn" href="https://www.instagram.com/heavenrock_r" target="_blank" rel="noopener">Book Now</a>
   </nav>
 </header>
@@ -637,6 +692,32 @@
         <div class="room-name">Pool View Room </div>
         <div class="room-desc"> Room with sunrise, full view to the pool and grounds — Landscape view above the pool.</div>
         <div class="room-tags"><span class="tag">Custom</span><span class="tag">2 Guests</span><span class="tag">Sun rise view balcony</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AVAILABILITY CALENDAR -->
+<section class="availability section-pad" id="availability">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">Check dates</div>
+        <h2 style="margin-top:1rem;">Availability calendar</h2>
+      </div>
+      <p>Live bookings shown directly from our Google Calendar. Confirm availability by WhatsApp or phone before travelling.</p>
+    </div>
+    <div class="calendar-card reveal">
+      <div class="calendar-frame">
+        <iframe
+          src="https://calendar.google.com/calendar/embed?src=heavenrockguesthouse%40gmail.com&ctz=Asia%2FKolkata"
+          title="Heaven Rock Guest House availability calendar"
+          loading="lazy">
+        </iframe>
+      </div>
+      <div class="calendar-footer">
+        <span>Google Calendar · Asia/Kolkata</span>
+        <a class="btn btn-outline" style="color:var(--stone-900); border-color:var(--line-dark);" href="https://calendar.google.com/calendar/u/0/r?cid=heavenrockguesthouse@gmail.com" target="_blank" rel="noopener">Open Google Calendar</a>
       </div>
     </div>
   </div>
