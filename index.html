@@ -558,11 +558,11 @@
   <div class="brand">Heaven Rock <span>·</span> Guest House</div>
   <nav>
     <div class="links" id="siteLinks">
-      <a class="navlink" href="#about">About</a>
-      <a class="navlink" href="#amenities">Amenities</a>
-      <a class="navlink" href="#gallery">Gallery</a>
-      <a class="navlink" href="#rooms">Rooms</a>
       <a class="navlink" href="#availability">Availability</a>
+      <a class="navlink" href="#about">About</a>
+      <a class="navlink" href="#gallery">Gallery</a>
+      <a class="navlink" href="#amenities">Amenities</a>
+      <a class="navlink" href="#rooms">Rooms</a>
       <a class="navlink" href="#location">Location</a>
     </div>
     <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
@@ -592,6 +592,32 @@
   <path fill="#faf5ea" d="M0,90 L0,55 L60,40 L120,58 L200,20 L260,50 L340,10 L420,48 L470,30 L560,60 L640,25 L720,55 L800,15 L880,45 L960,60 L1040,30 L1120,50 L1200,18 L1300,48 L1380,35 L1440,55 L1440,90 Z"/>
 </svg>
 
+<!-- AVAILABILITY CALENDAR -->
+<section class="availability section-pad" id="availability">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">Check dates</div>
+        <h2 style="margin-top:1rem;">Availability calendar</h2>
+      </div>
+      <p>Live bookings shown directly from our Google Calendar. Confirm availability by WhatsApp or phone before travelling.</p>
+    </div>
+    <div class="calendar-card reveal">
+      <div class="calendar-frame">
+        <iframe
+          src="https://calendar.google.com/calendar/embed?src=heavenrockguesthouse%40gmail.com&ctz=Asia%2FKolkata"
+          title="Heaven Rock Guest House availability calendar"
+          loading="lazy">
+        </iframe>
+      </div>
+      <div class="calendar-footer">
+        <span>Google Calendar · Asia/Kolkata</span>
+        <a class="btn btn-outline" style="color:var(--stone-900); border-color:var(--line-dark);" href="https://calendar.google.com/calendar/u/0/r?cid=heavenrockguesthouse@gmail.com" target="_blank" rel="noopener">Open Google Calendar</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ABOUT -->
 <section class="about section-pad" id="about">
   <div class="wrap about-grid">
@@ -608,31 +634,6 @@
     </div>
     <div class="about-photo reveal">
       <img data-full="Assets/house.jpeg" src="Assets/house.jpeg" loading="lazy" alt="Exterior view of the guest house">
-    </div>
-  </div>
-</section>
-
-<svg class="ridge ridge-light" viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-  <path fill="#211d19" d="M0,0 L0,40 L80,60 L160,35 L240,65 L320,30 L400,58 L500,20 L580,50 L660,15 L760,45 L860,25 L960,55 L1060,20 L1160,50 L1260,30 L1360,55 L1440,40 L1440,0 Z"/>
-</svg>
-
-<!-- AMENITIES -->
-<section class="amenities section-pad" id="amenities">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <div>
-        <div class="eyebrow">On the property</div>
-        <h2 style="margin-top:1rem;">Amenities</h2>
-      </div>
-      <p>Everything you need for a proper break, nothing you don't.</p>
-    </div>
-    <div class="amen-grid reveal">
-      <div class="amen-card"><div class="amen-num">01</div><h3>Hill-view rooms</h3><p>Air-conditioned rooms opening directly onto the hill landscape, with private sit-outs.</p></div>
-      <div class="amen-card"><div class="amen-num">02</div><h3>Swimming pool</h3><p>An open-air pool set against the hillside, open through the day for guests.</p></div>
-      <div class="amen-card"><div class="amen-num">03</div><h3>Home-style dining</h3><p>Meals can be cooked on place like home —  and bonfire dinners on request.</p></div>
-      <div class="amen-card"><div class="amen-num">04</div><h3>Bonfire &amp; lawns</h3><p>Open lawns and a fire pit for evenings under a properly dark, rural sky.</p></div>
-      <div class="amen-card"><div class="amen-num">05</div><h3>Free parking</h3><p>Secure, on-site parking for cars and two-wheelers, gated overnight.</p></div>
-      <div class="amen-card"><div class="amen-num">06</div><h3>Group-friendly</h3><p>Multiple room blocks and open grounds suited to family groups and small offsites.</p></div>
     </div>
   </div>
 </section>
@@ -667,6 +668,31 @@
   </div>
 </section>
 
+<svg class="ridge ridge-light" viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+  <path fill="#211d19" d="M0,0 L0,40 L80,60 L160,35 L240,65 L320,30 L400,58 L500,20 L580,50 L660,15 L760,45 L860,25 L960,55 L1060,20 L1160,50 L1260,30 L1360,55 L1440,40 L1440,0 Z"/>
+</svg>
+
+<!-- AMENITIES -->
+<section class="amenities section-pad" id="amenities">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">On the property</div>
+        <h2 style="margin-top:1rem;">Amenities</h2>
+      </div>
+      <p>Everything you need for a proper break, nothing you don't.</p>
+    </div>
+    <div class="amen-grid reveal">
+      <div class="amen-card"><div class="amen-num">01</div><h3>Hill-view rooms</h3><p>Air-conditioned rooms opening directly onto the hill landscape, with private sit-outs.</p></div>
+      <div class="amen-card"><div class="amen-num">02</div><h3>Swimming pool</h3><p>An open-air pool set against the hillside, open through the day for guests.</p></div>
+      <div class="amen-card"><div class="amen-num">03</div><h3>Home-style dining</h3><p>Meals can be cooked on place like home —  and bonfire dinners on request.</p></div>
+      <div class="amen-card"><div class="amen-num">04</div><h3>Bonfire &amp; lawns</h3><p>Open lawns and a fire pit for evenings under a properly dark, rural sky.</p></div>
+      <div class="amen-card"><div class="amen-num">05</div><h3>Free parking</h3><p>Secure, on-site parking for cars and two-wheelers, gated overnight.</p></div>
+      <div class="amen-card"><div class="amen-num">06</div><h3>Group-friendly</h3><p>Multiple room blocks and open grounds suited to family groups and small offsites.</p></div>
+    </div>
+  </div>
+</section>
+
 <!-- ROOMS -->
 <section class="rooms section-pad" id="rooms">
   <div class="wrap">
@@ -692,32 +718,6 @@
         <div class="room-name">Pool View Room </div>
         <div class="room-desc"> Room with sunrise, full view to the pool and grounds — Landscape view above the pool.</div>
         <div class="room-tags"><span class="tag">Custom</span><span class="tag">2 Guests</span><span class="tag">Sun rise view balcony</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- AVAILABILITY CALENDAR -->
-<section class="availability section-pad" id="availability">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <div>
-        <div class="eyebrow">Check dates</div>
-        <h2 style="margin-top:1rem;">Availability calendar</h2>
-      </div>
-      <p>Live bookings shown directly from our Google Calendar. Confirm availability by WhatsApp or phone before travelling.</p>
-    </div>
-    <div class="calendar-card reveal">
-      <div class="calendar-frame">
-        <iframe
-          src="https://calendar.google.com/calendar/embed?src=heavenrockguesthouse%40gmail.com&ctz=Asia%2FKolkata"
-          title="Heaven Rock Guest House availability calendar"
-          loading="lazy">
-        </iframe>
-      </div>
-      <div class="calendar-footer">
-        <span>Google Calendar · Asia/Kolkata</span>
-        <a class="btn btn-outline" style="color:var(--stone-900); border-color:var(--line-dark);" href="https://calendar.google.com/calendar/u/0/r?cid=heavenrockguesthouse@gmail.com" target="_blank" rel="noopener">Open Google Calendar</a>
       </div>
     </div>
   </div>
